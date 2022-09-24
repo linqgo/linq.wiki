@@ -92,8 +92,7 @@ available as methods.
 <h4>Rearrange</h4>
 <ul>
 <li><code>Ⓜ️Reverse</code></li>
-<li><code>Order[By,Comp][Desc]</code></li>
-<li><code>Then[By,Comp][Desc]</code></li>
+<li><code>{Order,Then}[By,Comp][Desc]</code></li>
 </ul>
 <h4>Group and ungroup</h4>
 <ul>
