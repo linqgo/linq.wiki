@@ -6,8 +6,8 @@ available as methods.
 |Syntax guide|
 |-|
 |`term1,term2...` - one of|
-|`{...}` - syntactic grouping|
 |`[...]` - optional|
+|`{...}` - non-optional (used for syntactic grouping)|
 |`Ⓜ️` - implemented both as a free function and as a method of `Query[T]`|
 |`⁺` - new capability, not ported from .Net|
 
