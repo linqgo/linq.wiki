@@ -5,11 +5,11 @@ available as methods.
 
 #### Syntax guide
 
-- `term1,term2...` - one of
 - `[...]` - optional
 - `{...}` - non-optional (used for syntactic grouping)
 - `Ⓜ️` - implemented both as a free function and as a method of `Query[T]`
 - `⁺` - new capability, not ported from .Net
+- `term1,term2...` - one of term1, term2…
 
 <table>
 <tbody>
@@ -38,9 +38,7 @@ available as methods.
 <h4>Aggregation</h4>
 <ul>
 <li><code>Ⓜ️Aggregate[Else⁺,Seed],Ⓜ️MustAggregate</code></li>
-<li><code>Ⓜ️Count[Limit],Ⓜ️[Must]FastCount⁺</code></li>
-<li><code>Max[By,Else⁺,OrNaN⁺],MustMax[By]</code></li>
-<li><code>Min[By,Else⁺,OrNaN⁺],MustMin[By]</code></li>
+<li><code>Ⓜ️Count[Limit[True]⁺],Ⓜ️[Must]FastCount⁺</code></li>
 </ul>
 <h4>Math aggregation</h4>
 <ul>
@@ -50,11 +48,13 @@ available as methods.
 <li><code>Product⁺</code></li>
 <li><code>Sum</code></li>
 </ul>
-<h4>Element access</h4>
+<h4>Element selection</h4>
 <ul>
 <li><code>Ⓜ️ElementAt[Else],Ⓜ️MustElementAt</code></li>
-<li><code>Ⓜ️First[Else],Ⓜ️MustFirst</code></li>
+<li><code>Ⓜ️First[Comp⁺][Else],Ⓜ️MustFirst[Comp⁺]</code></li>
 <li><code>Ⓜ️Last[Else],Ⓜ️MustLast</code></li>
+<li><code>Max[By,Else⁺,OrNaN⁺],MustMax[By]</code></li>
+<li><code>Min[By,Else⁺,OrNaN⁺],MustMin[By]</code></li>
 </ul>
 <h4>Predicate</h4>
 <ul>
@@ -62,12 +62,12 @@ available as methods.
 <li><code>Ⓜ️Any</code></li>
 <li><code>Contains</code></li>
 <li><code>Ⓜ️Empty</code></li>
-<li><code>Sequence{Equal,Greater⁺,Less⁺}</code></li>
-<li><code>Longer⁺,Shorter⁺</code></li>
+<li><code>SequenceEqual[Ⓜ️Eq⁺],Sequence{Greater,Less}[Ⓜ️Comp]⁺</code></li>
+<li><code>Ⓜ️[[Must]Fast]{Longer,Shorter}⁺</code></li>
 </ul>
 <h4>Compose</h4>
 <ul>
-<li><code>Ⓜ️Append,Prepend</code></li>
+<li><code>Ⓜ️Append,Ⓜ️Prepend</code></li>
 <li><code>Ⓜ️Concat</code></li>
 </ul>
 </td>
@@ -75,6 +75,7 @@ available as methods.
 <h4>Transform</h4>
 <ul>
 <li><code>Index[From]⁺</code></li>
+<li><code>Ⓜ️Select</code></li>
 <li><code>Select[Keys⁺,Many,Values⁺]</code></li>
 <li><code>Unzip[KV]⁺</code></li>
 <li><code>Zip[KV⁺]</code></li>
@@ -92,7 +93,7 @@ available as methods.
 <h4>Rearrange</h4>
 <ul>
 <li><code>Ⓜ️Reverse</code></li>
-<li><code>{Order,Then}[By,Comp][Desc]</code></li>
+<li><code>{Order,Then}[By,Ⓜ️Comp][Desc]</code></li>
 </ul>
 <h4>Group and ungroup</h4>
 <ul>
@@ -110,14 +111,17 @@ available as methods.
 <li><code>PowerSet⁺</code></li>
 <li><code>Union</code></li>
 </ul>
-<h4>Helper functions for predicates, keys and transforms</h4>
+<h4>Miscellaneous helper functions</h4>
 <ul>
-<li><code>False⁺,True⁺</code></li>
+<li><code>Drain⁺</code></li>
+<li><code>[Not]Equal⁺,Less⁺,Greater⁺</code></li>
+<li><code>False⁺,True⁺,Zero⁺</code></li>
 <li><code>Identity⁺</code></li>
-<li><code>Less⁺,Greater⁺</code></li>
+<li><code>Key⁺,Value⁺</code></li>
 <li><code>{Longer,Shorter}{Slice,Map}⁺</code></li>
+<li><code>Not⁺</code></li>
 <li><code>Pointer⁺,Deref⁺</code></li>
-<li><code>Zero⁺</code></li>
+<li><code>SwapArgs⁺</code></li>
 </ul>
 <h4>Miscellaneous</h4>
 <ul>
